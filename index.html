@@ -734,7 +734,7 @@
       <p>계속 볼 수는 없지만 최대한 빨리 확인하도록 하겠습니다.</p>
     </div>
     <p class="visit-counter" id="visitCounter" hidden>
-      👀 오늘 방문 <strong id="visitToday">-</strong>명 · 전체 <strong id="visitTotal">-</strong>명
+      👀 오늘 방문 <strong id="visitToday">-</strong>회 · 전체 <strong id="visitTotal">-</strong>회
     </p>
   </footer>
 
@@ -1362,7 +1362,7 @@
   <!-- 방문자 수 (Firebase Realtime Database, 서비스 계정 키 없이 사용) -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import { getDatabase, ref, get, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+    import { getDatabase, ref, runTransaction, goOffline } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
     const firebaseConfig = {
       apiKey: "AIzaSyC3onSatNXgWLFcfJW2yjCTfX5GxZuk-DQ",
@@ -1384,22 +1384,14 @@
         const todayRef = ref(db, 'visits/' + todayKey);
         const totalRef = ref(db, 'visits/total');
 
-        // 같은 브라우저는 하루에 한 번만 셉니다
-        let counted = false;
-        try { counted = localStorage.getItem('gongnori-visit') === todayKey; } catch (e) {}
+        // 들어올 때마다 1회씩 셉니다
+        const r1 = await runTransaction(todayRef, (n) => (n || 0) + 1);
+        const r2 = await runTransaction(totalRef, (n) => (n || 0) + 1);
+        const today = r1.snapshot.val();
+        const total = r2.snapshot.val();
 
-        let today, total;
-        if (!counted) {
-          const r1 = await runTransaction(todayRef, (n) => (n || 0) + 1);
-          const r2 = await runTransaction(totalRef, (n) => (n || 0) + 1);
-          today = r1.snapshot.val();
-          total = r2.snapshot.val();
-          try { localStorage.setItem('gongnori-visit', todayKey); } catch (e) {}
-        } else {
-          const [s1, s2] = await Promise.all([get(todayRef), get(totalRef)]);
-          today = s1.val() || 0;
-          total = s2.val() || 0;
-        }
+        // 숫자를 받은 뒤에는 연결을 끊어 서버 부담을 줄입니다
+        goOffline(db);
 
         document.getElementById('visitToday').textContent = Number(today).toLocaleString('ko-KR');
         document.getElementById('visitTotal').textContent = Number(total).toLocaleString('ko-KR');
