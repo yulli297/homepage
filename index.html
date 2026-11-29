@@ -604,6 +604,20 @@
       color: var(--text-sub);
     }
 
+    .visit-counter {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.08);
+      color: #475569;
+      font-size: 0.85rem;
+    }
+
+    .visit-counter strong {
+      color: var(--brand-purple);
+    }
+
     .footer-contact a {
       color: var(--brand-purple);
       font-weight: 600;
@@ -719,6 +733,9 @@
       <p>기타 문의: <a href="mailto:kdchani38@gmail.com">kdchani38@gmail.com</a> 혹은 인디스쿨 댓글</p>
       <p>계속 볼 수는 없지만 최대한 빨리 확인하도록 하겠습니다.</p>
     </div>
+    <p class="visit-counter" id="visitCounter" hidden>
+      👀 오늘 방문 <strong id="visitToday">-</strong>명 · 전체 <strong id="visitTotal">-</strong>명
+    </p>
   </footer>
 
   <!-- 모달 1: 이용 방법 (교사용 안내) -->
@@ -1340,6 +1357,60 @@
     renderFooter();
     renderSidebar();
     renderCards();
+  </script>
+
+  <!-- 방문자 수 (Firebase Realtime Database, 서비스 계정 키 없이 사용) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getDatabase, ref, get, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3onSatNXgWLFcfJW2yjCTfX5GxZuk-DQ",
+      authDomain: "server-9e23a.firebaseapp.com",
+      databaseURL: "https://server-9e23a-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "server-9e23a",
+      storageBucket: "server-9e23a.firebasestorage.app",
+      messagingSenderId: "831931260383",
+      appId: "1:831931260383:web:e8eef97e0a83d73c61786a"
+    };
+
+    // 한국 시간 기준 오늘 날짜 (예: d2026-11-29)
+    const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    const todayKey = 'd' + kst.toISOString().slice(0, 10);
+
+    async function countVisit() {
+      try {
+        const db = getDatabase(initializeApp(firebaseConfig));
+        const todayRef = ref(db, 'visits/' + todayKey);
+        const totalRef = ref(db, 'visits/total');
+
+        // 같은 브라우저는 하루에 한 번만 셉니다
+        let counted = false;
+        try { counted = localStorage.getItem('gongnori-visit') === todayKey; } catch (e) {}
+
+        let today, total;
+        if (!counted) {
+          const r1 = await runTransaction(todayRef, (n) => (n || 0) + 1);
+          const r2 = await runTransaction(totalRef, (n) => (n || 0) + 1);
+          today = r1.snapshot.val();
+          total = r2.snapshot.val();
+          try { localStorage.setItem('gongnori-visit', todayKey); } catch (e) {}
+        } else {
+          const [s1, s2] = await Promise.all([get(todayRef), get(totalRef)]);
+          today = s1.val() || 0;
+          total = s2.val() || 0;
+        }
+
+        document.getElementById('visitToday').textContent = Number(today).toLocaleString('ko-KR');
+        document.getElementById('visitTotal').textContent = Number(total).toLocaleString('ko-KR');
+        document.getElementById('visitCounter').hidden = false;
+      } catch (err) {
+        // 연결에 실패하면 방문자 수만 조용히 숨깁니다
+        console.warn('방문자 수를 불러오지 못했어요', err);
+      }
+    }
+
+    countVisit();
   </script>
 </body>
 </html>
