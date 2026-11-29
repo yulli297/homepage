@@ -735,7 +735,6 @@
     </div>
     <p class="visit-counter" id="visitCounter" hidden>
       👀 오늘 방문자 <strong id="visitToday">-</strong>명 (<strong id="hitToday">-</strong>회)
-      · 전체 방문자 <strong id="visitTotal">-</strong>명 (<strong id="hitTotal">-</strong>회)
     </p>
   </footer>
 
@@ -1405,14 +1404,13 @@
           try { localStorage.setItem('gongnori-visit', todayKey); } catch (e) {}
         }
 
+        // 전체 수는 화면에 보이지 않고 Firebase에만 쌓입니다
         // 숫자를 받은 뒤에는 연결을 끊어 서버 부담을 줄입니다
         goOffline(db);
 
         const fmt = (n) => Number(n).toLocaleString('ko-KR');
         document.getElementById('visitToday').textContent = fmt(visitToday);
-        document.getElementById('visitTotal').textContent = fmt(visitTotal);
         document.getElementById('hitToday').textContent = fmt(hitToday);
-        document.getElementById('hitTotal').textContent = fmt(hitTotal);
         document.getElementById('visitCounter').hidden = false;
       } catch (err) {
         // 연결에 실패하면 방문자 수만 조용히 숨깁니다
