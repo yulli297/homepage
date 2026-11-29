@@ -597,6 +597,23 @@
       margin-left: 6px;
     }
 
+    .footer-contact {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text-sub);
+    }
+
+    .footer-contact a {
+      color: var(--brand-purple);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-contact a:hover {
+      text-decoration: underline;
+    }
+
     .footer-links a:hover {
       text-decoration: underline;
     }
@@ -698,6 +715,10 @@
   <footer class="site-footer">
     <p class="footer-brand">공놀이 · 공부와 놀이를 이어주는 교실 웹앱 모음</p>
     <p class="footer-links" id="footerLinks"></p>
+    <div class="footer-contact">
+      <p>기타 문의: <a href="mailto:kdchani38@gmail.com">kdchani38@gmail.com</a> 혹은 인디스쿨 댓글</p>
+      <p>계속 볼 수는 없지만 최대한 빨리 확인하도록 하겠습니다.</p>
+    </div>
   </footer>
 
   <!-- 모달 1: 이용 방법 (교사용 안내) -->
@@ -781,6 +802,29 @@
           ],
           tip: '수업 1~2분 전에 교사용 화면에 먼저 들어가 서버를 깨워 두세요. 교사 화면 접속 비밀번호는 공용 비밀번호를 사용하고, 아무도 없는 반은 1시간 뒤 자동으로 닫힙니다.',
           teacherUrl: 'https://class-game-hub.onrender.com/card/teacher'
+        }
+      },
+      {
+        id: 'math-defense',
+        title: '수학 성벽 디펜스',
+        category: 'math',
+        hosting: 'static',
+        url: 'https://yulli297.github.io/math-defence-game/',
+        thumbnail: './thumb-defense.jpg',
+        fallbackEmoji: '🏰',
+        description: '6학년 수학 문제를 풀어 골드를 벌고, 성벽에 타워를 세워 몰려오는 몬스터를 10라운드 동안 막아 내는 단원 마무리 디펜스 게임입니다.',
+        guide: {
+          grade: '초등 6학년 (1·2학기 12단원)',
+          duration: '40분 (1차시)',
+          device: '태블릿 가로 · PC (1인 1기기)',
+          steps: [
+            '[시작하기]를 눌러 게임을 열고, 첫 화면에서 복습할 단원을 하나 고릅니다.',
+            '1라운드 전에 7문제(기본 5 + 선택 2)를 풀어 골드를 모으고, 성벽에 타워(총·얼음·불·레이저)를 세웁니다.',
+            '라운드마다 3문제(기본 2 + 선택 1)를 더 풀고, 몬스터를 물리쳐 얻은 골드로 타워를 늘리거나 강화합니다.',
+            '네임드(3·8라운드), 중간 보스(5라운드), 최종 보스(10라운드)가 나오면 추가 문제를 풀어 버프 카드를 얻고, 10라운드까지 성을 지키면 성공입니다.'
+          ],
+          tip: '서버 없이 바로 열리는 게임이라 기다릴 필요가 없습니다. 문제마다 기회가 2번 있어 처음 틀리면 힌트가 나오고, 원주율은 3.1로 계산합니다.',
+          teacherUrl: ''
         }
       },
       {
