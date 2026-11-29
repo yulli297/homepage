@@ -734,7 +734,8 @@
       <p>계속 볼 수는 없지만 최대한 빨리 확인하도록 하겠습니다.</p>
     </div>
     <p class="visit-counter" id="visitCounter" hidden>
-      👀 오늘 방문 <strong id="visitToday">-</strong>회 · 전체 <strong id="visitTotal">-</strong>회
+      👀 오늘 방문자 <strong id="visitToday">-</strong>명 (<strong id="hitToday">-</strong>회)
+      · 전체 방문자 <strong id="visitTotal">-</strong>명 (<strong id="hitTotal">-</strong>회)
     </p>
   </footer>
 
@@ -1362,7 +1363,7 @@
   <!-- 방문자 수 (Firebase Realtime Database, 서비스 계정 키 없이 사용) -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import { getDatabase, ref, runTransaction, goOffline } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+    import { getDatabase, ref, get, runTransaction, goOffline } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
     const firebaseConfig = {
       apiKey: "AIzaSyC3onSatNXgWLFcfJW2yjCTfX5GxZuk-DQ",
@@ -1381,20 +1382,37 @@
     async function countVisit() {
       try {
         const db = getDatabase(initializeApp(firebaseConfig));
-        const todayRef = ref(db, 'visits/' + todayKey);
-        const totalRef = ref(db, 'visits/total');
+        // 방문자 수: d날짜 / total, 방문 횟수: h날짜 / htotal (모두 visits 아래에 저장)
+        const visitTodayRef = ref(db, 'visits/' + todayKey);
+        const visitTotalRef = ref(db, 'visits/total');
+        const hitTodayRef = ref(db, 'visits/h' + todayKey.slice(1));
+        const hitTotalRef = ref(db, 'visits/htotal');
+        const plusOne = (n) => (n || 0) + 1;
 
-        // 들어올 때마다 1회씩 셉니다
-        const r1 = await runTransaction(todayRef, (n) => (n || 0) + 1);
-        const r2 = await runTransaction(totalRef, (n) => (n || 0) + 1);
-        const today = r1.snapshot.val();
-        const total = r2.snapshot.val();
+        // 방문자 수는 같은 브라우저를 하루에 한 번만, 방문 횟수는 들어올 때마다 셉니다
+        let counted = false;
+        try { counted = localStorage.getItem('gongnori-visit') === todayKey; } catch (e) {}
+
+        const [hitToday, hitTotal, visitToday, visitTotal] = await Promise.all([
+          runTransaction(hitTodayRef, plusOne).then(r => r.snapshot.val()),
+          runTransaction(hitTotalRef, plusOne).then(r => r.snapshot.val()),
+          counted ? get(visitTodayRef).then(s => s.val() || 0)
+                  : runTransaction(visitTodayRef, plusOne).then(r => r.snapshot.val()),
+          counted ? get(visitTotalRef).then(s => s.val() || 0)
+                  : runTransaction(visitTotalRef, plusOne).then(r => r.snapshot.val())
+        ]);
+        if (!counted) {
+          try { localStorage.setItem('gongnori-visit', todayKey); } catch (e) {}
+        }
 
         // 숫자를 받은 뒤에는 연결을 끊어 서버 부담을 줄입니다
         goOffline(db);
 
-        document.getElementById('visitToday').textContent = Number(today).toLocaleString('ko-KR');
-        document.getElementById('visitTotal').textContent = Number(total).toLocaleString('ko-KR');
+        const fmt = (n) => Number(n).toLocaleString('ko-KR');
+        document.getElementById('visitToday').textContent = fmt(visitToday);
+        document.getElementById('visitTotal').textContent = fmt(visitTotal);
+        document.getElementById('hitToday').textContent = fmt(hitToday);
+        document.getElementById('hitTotal').textContent = fmt(hitTotal);
         document.getElementById('visitCounter').hidden = false;
       } catch (err) {
         // 연결에 실패하면 방문자 수만 조용히 숨깁니다
