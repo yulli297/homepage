@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1분 글쓰기 주제</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 교실 칠판 앞에서 바로 쓰는 따뜻하고 또렷한 도구
+IDEA: 원고지 한 장 — 오늘의 주제가 원고지 위에 적혀 있다
+PICTURE: 원고지 칸 무늬 위의 큰 주제 글씨, 아래로 1분 동안 줄어드는 시간 막대
+COLOUR and TYPE: 종이 흰색 + 원고지 주홍 선 + 짙은 먹색, Gowun Batang / Gowun Dodum
+LAYOUT: 날짜 → 주제 카드(그림) → 타이머·버튼 → 지난 주제·전체 목록·설정
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1e7,#1b1a17);--paper:light-dark(#fffdf8,#26241f);--ink:light-dark(#1f1b16,#f2ece0);
+--sub:light-dark(#6b6155,#b5ab9c);--line:light-dark(#e9a58e,#7a4a3c);--accent:light-dark(#d2502b,#ff8a62);--soft:light-dark(#fbe3d9,#3a2a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(18px,3.5vw,44px) max(4vw,14px) 60px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
+h1{font:700 clamp(24px,3.4vw,34px)/1.1 "Gowun Batang",serif;margin:0}
+.date{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:17px}
+.date b{color:var(--ink);white-space:nowrap}
+.nav{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px;cursor:pointer}
+.card{position:relative;background:var(--paper);border-radius:6px;padding:clamp(26px,5vw,60px) clamp(18px,4vw,48px);
+box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(80,40,20,.35);
+background-image:linear-gradient(var(--line) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--line) 1.5px,transparent 1.5px);
+background-size:clamp(34px,5vw,52px) clamp(34px,5vw,52px);background-position:-1px -1px;min-height:clamp(280px,42vh,420px);
+display:grid;place-items:center;text-align:center;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,var(--paper) 35%,color-mix(in srgb,var(--paper) 55%,transparent) 75%)}
+.inner{position:relative}
+.tag{display:inline-block;font-size:15px;color:var(--accent);border:1.5px solid var(--accent);border-radius:99px;padding:2px 12px;margin-bottom:16px;background:var(--paper)}
+.topic{font:700 clamp(30px,6vw,60px)/1.25 "Gowun Batang",serif;margin:0;text-wrap:balance;word-break:keep-all}
+.num{margin-top:14px;color:var(--sub);font-size:15px}
+.bar{position:absolute;left:0;bottom:0;height:10px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:20px 0 8px}
+.time{font:700 clamp(36px,6vw,52px)/1 "Gowun Batang",serif;min-width:3.2ch;text-align:center;font-variant-numeric:tabular-nums}
+button.b{min-height:48px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.done .time{color:var(--accent)}
+section{margin-top:26px}
+details{background:var(--paper);border-radius:8px;border:1px solid color-mix(in srgb,var(--line) 60%,transparent);margin-top:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:44px}
+.list{list-style:none;margin:0;padding:0 18px 16px;columns:2 260px;column-gap:28px}
+.list li{break-inside:avoid;padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 70%,transparent);display:flex;gap:10px}
+.list li span:first-child{color:var(--sub);font-size:14px;white-space:nowrap;min-width:4.2em}
+.list li.now{color:var(--accent);font-weight:700}
+.set{padding:0 18px 18px;display:grid;gap:10px}
+.set label{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.note{color:var(--sub);font-size:14px;margin:0}
+@media(prefers-reduced-motion:reduce){.bar{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>오늘의 1분 글쓰기</h1>
+  <div class="date"><button class="nav" id="prev" aria-label="이전 날">◀</button><b id="dlabel"></b><button class="nav" id="next" aria-label="다음 날">▶</button></div>
+</header>
+
+<div class="card" id="card">
+  <div class="inner">
+    <div class="tag" id="tag">오늘의 주제</div>
+    <p class="topic" id="topic"></p>
+    <div class="num" id="num"></div>
+  </div>
+  <div class="bar" id="bar"></div>
+</div>
+
+<div class="controls" id="ctl">
+  <span class="time" id="time">1:00</span>
+  <button class="b main" id="start">시작</button>
+  <button class="b" id="reset">다시</button>
+  <button class="b" id="reroll">다른 주제 뽑기</button>
+  <button class="b" id="today" hidden>오늘로</button>
+</div>
+
+<section>
+  <details id="histBox"><summary>지금까지 나온 주제</summary><ul class="list" id="hist"></ul></details>
+  <details><summary>전체 주제 목록 (<span id="total"></span>개)</summary><ul class="list" id="all"></ul></details>
+  <details><summary>설정</summary>
+    <div class="set">
+      <label>학년 시작일 <input type="date" id="startDate"></label>
+      <label>여름방학 <input type="date" id="sumS"> ~ <input type="date" id="sumE"></label>
+      <label>겨울방학 시작일 <input type="date" id="winS"></label>
+      <p class="note">시작일부터 수업하는 평일마다 주제가 하나씩 정해집니다. 주말·공휴일·방학에는 주제가 넘어가지 않고, 다음 등교일 주제를 미리 보여 줍니다. 같은 날에는 어느 기기에서 열어도 같은 주제가 나오고, 한 바퀴 돌기 전에는 겹치지 않아요. 계절 주제는 맞는 달에만, 한 해 돌아보기 주제는 12~1월에만 나옵니다.</p>
+    </div>
+  </details>
+</section>
+</div>
+
+<script>
+{
+// 주제 목록. "주제|월,월" 형식이면 그 달에만 나옴
+const RAW=`내가 제일 좋아하는 장난감
+나를 동물에 비유한다면
+내가 가장 자신 있는 것
+요즘 나의 작은 고민
+10년 뒤의 나에게
+나의 보물 1호
+내가 좋아하는 계절과 그 이유
+나를 웃게 만드는 것
+나의 버릇
+내가 고치고 싶은 습관
+닮고 싶은 사람
+내가 가장 행복했던 순간
+내가 요즘 빠져 있는 것
+요즘 잘하고 싶은 것
+나만의 기분 전환 방법
+어렸을 때의 꿈
+나의 장점 세 가지
+내 방 소개하기
+내가 제일 좋아하는 음식
+하루 중 내가 가장 좋아하는 시간
+우리 가족의 특별한 점
+가족에게 고마웠던 일
+친구란 무엇일까?
+좋은 친구의 조건
+친구에게 꼭 하고 싶은 말
+우리 반 자랑하기
+짝꿍에게 칭찬 한마디
+우리 집만의 규칙
+가족과 함께 가고 싶은 곳
+할머니, 할아버지와의 추억
+형제자매가 있어서(없어서) 좋은 점
+우리 반에 꼭 필요한 규칙 하나
+선생님께 하고 싶은 말
+친구와 다투고 화해했던 일
+고마운 이웃
+학교에서 가장 좋아하는 장소
+가장 좋아하는 과목과 그 이유
+급식 메뉴를 내가 정한다면
+쉬는 시간에 내가 하는 일
+내가 교장 선생님이라면
+새 학년 새 다짐|3
+학교에 새로 생겼으면 하는 것
+숙제가 없어진다면
+시험 전날 내 마음
+체육 시간
+현장 체험 학습
+운동회
+방학 계획 세우기|7,1
+방학 때 가장 기억에 남는 일|8,9
+학교 가는 길에 보이는 것
+투명 인간이 된다면
+하늘을 날 수 있다면
+동물과 대화할 수 있다면
+타임머신을 타고 간다면
+하루 동안 어른이 된다면
+내가 만든 새로운 기념일
+큰돈이 생긴다면
+세상에서 색깔이 사라진다면
+로봇 친구가 생긴다면
+내가 발명하고 싶은 물건
+우주 여행을 간다면
+무인도에 가져갈 세 가지
+요정이 들어줄 소원 세 가지
+내가 마법사라면
+하루 동안 선생님이 된다면
+우리 동네에 공룡이 나타난다면
+거꾸로 가는 시계
+말하는 신발
+구름 위의 학교
+내가 만든 새로운 운동 경기
+비밀의 문을 열었더니
+100년 후의 학교
+우리 집 반려동물이 말을 한다면
+휴대폰이 사라진 하루
+내가 영화감독이라면
+내가 동화 속 주인공이라면
+새로운 행성을 발견했다
+거인이 된다면
+개미만큼 작아진다면
+꿈속에서 만난 사람
+비
+바다
+그림자
+거울
+우산
+열쇠
+시계
+별
+놀이터
+연필
+편지
+신발
+창문
+의자
+계단
+풍선
+나무
+바람
+달
+지우개
+기차
+우리 동네에 눈이 펑펑 내린다면|12,1
+노을
+추운 날 생각나는 음식|11,12,1
+냉장고
+가방
+사진
+소리
+냄새
+손
+화가 났을 때 나는
+가장 무서웠던 일
+부끄러웠던 순간
+뿌듯했던 순간
+억울했던 일
+설렜던 날
+감동받은 일
+실수했던 경험
+포기하고 싶었지만 해낸 일
+용기를 냈던 날
+심심할 때 나는
+위로가 필요한 친구에게
+칭찬받았던 날
+미안했던 일
+기다림
+초등학생에게 휴대폰이 꼭 필요할까?
+숙제는 꼭 필요할까?
+반려동물을 키우기 전에 생각할 것
+요즘 나를 행복하게 하는 것
+놀이터에서 생긴 일
+어른이 되면 좋은 점과 아쉬운 점
+공부는 왜 할까?
+돈으로 살 수 없는 것
+거짓말은 언제나 나쁠까?
+게임 시간, 어떻게 정하면 좋을까?
+학교에 교복이 필요할까?
+실패해도 괜찮은 이유
+우리 동네에 필요한 것
+일회용품을 줄이는 방법
+지구를 위해 내가 할 수 있는 일
+친구를 도와준 일
+규칙은 왜 필요할까?
+내가 만든 놀이 규칙
+내가 생각하는 좋은 어른
+약속을 지켰던(못 지켰던) 일
+나만 할 수 있는 것
+친구가 해 준 고마운 말
+시간을 멈출 수 있다면
+선생님께 물어보고 싶은 것
+친구와 나의 다른 점
+내가 자주 하는 상상
+어제 저녁 메뉴
+지난 주말에 한 일
+요즘 즐겨 듣는 노래
+가장 좋아하는 책
+기억에 남는 영화
+내가 좋아하는 놀이
+내가 즐겨 하는 게임 소개하기
+비 오는 날의 풍경
+겨울 아침|12,1
+봄이 오는 소리|3,4
+여름 하면 떠오르는 것|6,7,8
+가을 낙엽|10,11
+내가 좋아하는 간식
+처음 해 본 일
+요리를 해 본 경험
+내가 키우는(키우고 싶은) 동물
+가장 아끼는 물건
+잃어버렸던 물건
+내가 가 본 곳 중 최고의 장소
+“그날 아침, 문을 열자…”로 시작하는 이야기
+“갑자기 교실 불이 꺼졌다…”로 시작하는 이야기
+내 필통 속의 비밀
+고양이가 나에게 편지를 보냈다
+눈을 떠 보니 다른 나라였다
+요즘 고마웠던 일 세 가지
+나를 소개하기
+우리 반 광고 문구 만들기
+지우개의 하루
+연필이 나에게 하고 싶은 말
+칠판의 하루
+신호등의 마음
+나에게 상장을 준다면
+우리 반 뉴스 속보
+우리 반 마스코트를 만든다면
+내 이름으로 삼행시
+내가 좋아하는 단어와 그 이유
+세상에서 가장 좋은 냄새
+내가 만든 캐릭터 소개
+요즘 내 기분을 날씨로 표현하면
+색깔로 표현하는 내 마음
+미래에 갖고 싶은 직업
+꼭 배워 보고 싶은 것
+나의 버킷리스트 다섯 가지
+1년 동안 가장 성장한 점|1
+올해의 나에게 주는 상|1
+다음 학년의 나에게|1
+이번 학년에서 가장 기억에 남는 일|1
+고마운 사람에게 쓰는 편지
+1년 전의 나에게
+내가 사는 동네 소개하기
+가장 좋아하는 날씨
+엘리베이터가 멈췄다
+내가 만든 새로운 급식 메뉴
+나무가 말을 한다면
+도서관에서 일어난 일
+내가 좋아하는 소리
+나만 아는 우리 동네 비밀 장소
+웃음`;
+const TOPICS=RAW.trim().split('\n').map((l,i)=>{const [t,m]=l.split('|');return{i,t:t.trim(),m:m?m.split(',').map(Number):null}});
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const WD='일월화수목금토';
+const fmt=d=>`${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`;
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function defaultStart(){const t=new Date();const y=t.getMonth()>=2?t.getFullYear():t.getFullYear()-1;return ymd(new Date(y,2,2))}
+let startStr=store('owt-start')||defaultStart();
+// 방학: 학년 시작 연도 기준 기본값 (여름 7/24~8/23, 겨울 1/15부터)
+const vac={};
+function loadVac(){const y=parse(startStr).getFullYear();
+  vac.sumS=store('owt-sumS-'+y)||ymd(new Date(y,6,24));
+  vac.sumE=store('owt-sumE-'+y)||ymd(new Date(y,7,23));
+  vac.winS=store('owt-winS-'+y)||ymd(new Date(y+1,0,15));}
+loadVac();
+// 공휴일 (양력 고정 + 2026~2027 음력 공휴일·대체공휴일)
+const FIXED=['01-01','03-01','05-05','06-06','08-15','10-03','10-09','12-25'];
+const LUNAR=['2026-02-16','2026-02-17','2026-02-18','2026-03-02','2026-05-25','2026-06-03','2026-08-17','2026-09-24','2026-09-25','2026-09-26','2026-10-05','2027-05-13','2027-09-14','2027-09-15','2027-09-16'];
+const isOff=d=>{if(d.getDay()===0||d.getDay()===6)return true;const k=ymd(d);if(FIXED.includes(k.slice(5))||LUNAR.includes(k))return true;return (k>=vac.sumS&&k<=vac.sumE)||k>=vac.winS};
+// 쉬는 날이면 다음 등교일로 (겨울방학 이후는 마지막 등교일)
+const weekday=d=>{let x=new Date(d);for(let i=0;i<120&&isOff(x);i++)x=addDays(x,1);if(isOff(x)){x=addDays(parse(vac.winS),-1);while(isOff(x))x=addDays(x,-1)}return x};
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(seed){const a=TOPICS.map(x=>x.i);const r=rng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// 시작일부터 target까지 평일마다 하나씩 배정
+function schedule(target){
+  const start=weekday(parse(startStr));const baseSeed=start.getFullYear()*1000+start.getMonth()*31+start.getDate();
+  let cycle=0,order=shuffled(baseSeed),used=new Set(),out=[],n=0;
+  for(let d=new Date(start);d<=target;d=addDays(d,1)){
+    if(isOff(d))continue;
+    if(used.size>=TOPICS.length){cycle++;order=shuffled(baseSeed+cycle*7919);used=new Set()}
+    const m=d.getMonth()+1,ok=x=>!used.has(x)&&(!TOPICS[x].m||TOPICS[x].m.includes(m));
+    let pick=null;
+    // 그 달이 마지막 기회인 계절 주제가 남아 있으면 2일마다, 아니면 3일마다 계절 주제 우선
+    const nm=m%12+1,closing=order.some(x=>ok(x)&&TOPICS[x].m&&!TOPICS[x].m.includes(nm));
+    if(n%(closing?2:3)===0)pick=order.find(x=>ok(x)&&TOPICS[x].m&&!TOPICS[x].m.includes(nm))??order.find(x=>ok(x)&&TOPICS[x].m)??null;
+    if(pick==null)pick=order.find(ok);
+    if(pick==null)pick=order.find(x=>!used.has(x));
+    used.add(pick);out.push({d:new Date(d),i:pick,n:++n,cycle});
+  }
+  return out;
+}
+
+const realToday=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+let view=weekday(realToday()),temp=null;
+
+function render(){
+  const s=weekday(parse(startStr));if(view<s)view=new Date(s);
+  const sch=schedule(view),cur=sch[sch.length-1],isToday=ymd(view)===ymd(weekday(realToday()));
+  $('dlabel').textContent=fmt(view);
+  $('today').hidden=isToday;
+  const showT=temp!=null?temp:cur.i;
+  $('topic').textContent=TOPICS[showT].t;
+  $('tag').textContent=temp!=null?'다시 뽑은 주제':(isToday?(isOff(realToday())?'다음 등교일 주제':'오늘의 주제'):'이날의 주제');
+  $('num').textContent=temp!=null?'이 주제는 기록에 남지 않아요':`${cur.cycle?(cur.cycle+1)+'바퀴째 · ':''}${cur.n}번째 글쓰기`;
+  $('reroll').textContent=temp!=null?'원래 주제로':'다른 주제 뽑기';
+  $('hist').innerHTML=sch.slice().reverse().map(x=>`<li class="${x===cur?'now':''}"><span>${x.d.getMonth()+1}/${x.d.getDate()}</span><span></span></li>`).join('');
+  [...$('hist').children].forEach((li,k)=>li.lastChild.textContent=TOPICS[sch[sch.length-1-k].i].t);
+}
+
+$('total').textContent=TOPICS.length;
+$('all').innerHTML=TOPICS.map(x=>`<li><span>${x.i+1}</span><span></span></li>`).join('');
+[...$('all').children].forEach((li,k)=>li.lastChild.textContent=TOPICS[k].t+(TOPICS[k].m?` (${TOPICS[k].m.join('·')}월)`:''));
+
+$('prev').onclick=()=>{let d=addDays(view,-1);for(let i=0;i<120&&isOff(d);i++)d=addDays(d,-1);if(isOff(d))return;view=d;temp=null;resetTimer();render()};
+$('next').onclick=()=>{const n=weekday(addDays(view,1));if(n<=view)return;view=n;temp=null;resetTimer();render()};
+$('today').onclick=()=>{view=weekday(realToday());temp=null;resetTimer();render()};
+$('reroll').onclick=()=>{
+  if(temp!=null){temp=null}else{const cur=schedule(view).slice(-1)[0].i;let r;do{r=Math.floor(Math.random()*TOPICS.length)}while(r===cur);temp=r}
+  resetTimer();render()};
+const sd=$('startDate');
+const vin=()=>{sd.value=startStr;$('sumS').value=vac.sumS;$('sumE').value=vac.sumE;$('winS').value=vac.winS};vin();
+sd.onchange=()=>{if(!sd.value)return;startStr=sd.value;store('owt-start',startStr);loadVac();vin();temp=null;view=weekday(realToday());render()};
+['sumS','sumE','winS'].forEach(k=>$(k).onchange=()=>{if(!$(k).value)return;vac[k]=$(k).value;store('owt-'+k+'-'+parse(startStr).getFullYear(),vac[k]);temp=null;view=weekday(realToday());render()});
+
+// 1분 타이머
+const LEN=60;let left=LEN,tick=null,actx=null;
+const bar=$('bar');
+function show(){$('time').textContent=Math.floor(left/60)+':'+pad(left%60);$('ctl').classList.toggle('done',left===0)}
+function beep(){try{if(!actx)return;[0,0.35,0.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.3);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.3)})}catch(e){}}
+function resetTimer(){clearInterval(tick);tick=null;left=LEN;bar.style.transition='none';bar.style.transform='scaleX(0)';$('start').textContent='시작';show()}
+$('start').onclick=()=>{
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  if(tick){clearInterval(tick);tick=null;$('start').textContent='계속';const p=1-left/LEN;bar.style.transition='none';bar.style.transform=`scaleX(${p})`;return}
+  if(left===0)resetTimer();
+  $('start').textContent='멈춤';
+  requestAnimationFrame(()=>{bar.style.transition=`transform ${left}s linear`;bar.style.transform='scaleX(1)'});
+  tick=setInterval(()=>{left--;show();if(left<=0){clearInterval(tick);tick=null;$('start').textContent='시작';beep()}},1000);
+};
+$('reset').onclick=resetTimer;
+
+show();render();
+}
+</script>
+</body>
+</html>
