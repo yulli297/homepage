@@ -810,10 +810,11 @@
       <ul class="notice-list">
         <li><span class="notice-emoji">🎒</span><span>공놀이는 수업에 바로 쓸 수 있는 <strong>무료 교실 웹앱 모음</strong>입니다. 따로 가입하지 않아도 돼요.</span></li>
         <li><span class="notice-emoji">📖</span><span>각 카드의 <strong>[이용 방법]</strong>에서 수업 진행 순서와 교사용 화면을 확인할 수 있어요.</span></li>
-        <li><span class="notice-emoji">⏳</span><span>무료 서버를 쓰기 때문에 처음 접속할 때 <strong>30~50초</strong> 정도 걸릴 수 있어요. 수업 전에 미리 한 번 열어 두시면 좋아요.</span></li>
+        <li><span class="notice-emoji">🚀</span><span><strong>[서버 연결]</strong> 표시가 있는 앱은 무료 서버를 써서, 처음 접속할 때 서버가 깨어나는 데 <strong>30~50초</strong> 정도 걸릴 수 있어요. 수업 전에 미리 한 번 열어 두시면 좋아요.</span></li>
+        <li><span class="notice-emoji">⚡</span><span><strong>[바로 시작]</strong> 표시가 있는 앱은 서버 없이 누르면 바로 열려요.</span></li>
         <li><span class="notice-emoji">💻</span><span>태블릿 <strong>가로 화면</strong>이나 PC에 맞춰 만들었어요.</span></li>
-        <li><span class="notice-emoji">🔒</span><span>여러 학교가 같은 서버를 함께 써요. 반 이름에는 <strong>학교 이름이나 학생 실명을 넣지 말아 주세요.</strong></span></li>
-        <li><span class="notice-emoji">✉️</span><span>오류나 문의는 화면 맨 아래 메일 주소나 인디스쿨 댓글로 남겨 주세요.</span></li>
+        <li><span class="notice-emoji">🔒</span><span>여러 학교가 같은 서버를 함께 써요. 학생 이름을 넣는 곳에는 <strong>되도록 실명을 쓰지 말아 주세요.</strong></span></li>
+        <li><span class="notice-emoji">📌</span><span>기타 사항은 하단을 참고해 주세요.</span></li>
       </ul>
       <div class="modal-actions">
         <button class="btn btn-secondary" type="button" id="noticeTodayBtn">오늘 그만 보기</button>
@@ -999,6 +1000,29 @@
           ],
           tip: '서버 없이 바로 열리는 게임이라 기다릴 필요가 없습니다. 돈이 많다고 좋은 삶은 아니라는 점, 예전 선택이 나중에 돌아온다는 점을 토론 주제로 삼으면 좋습니다.',
           teacherUrl: ''
+        }
+      },
+      {
+        id: 'liar',
+        title: '동물 탐정 라이어 게임',
+        category: 'play',
+        hosting: 'render',
+        url: 'https://class-game-hub.onrender.com/liar/',
+        thumbnail: './thumb-liar.jpg',
+        fallbackEmoji: '🔍',
+        description: '6모둠이 동물 탐정이 되어 3D 테이블에 둘러앉고, 비슷한 가짜 제시어를 받은 라이어 모둠을 힌트로 찾아내는 모둠 대항 게임입니다.',
+        guide: {
+          grade: '초등 3~6학년',
+          duration: '20~40분 (판 수에 따라)',
+          device: '교사 화면은 TV · 모둠당 태블릿 1대 (가로)',
+          steps: [
+            '선생님이 [교사용 화면 열기]에서 교사 비밀번호와 방 코드(예: 6-3)를 넣고 방을 열어 TV에 띄웁니다.',
+            '모둠 기기로 QR 코드를 찍거나 [시작하기]에서 방 코드를 넣고 1~6모둠 중 하나를 고릅니다. (3모둠 이상 필요)',
+            '판 수와 판마다 주제를 고르고 시작합니다. 모둠은 패드의 카드를 누르고 있는 동안만 제시어를 볼 수 있어요.',
+            '힌트를 두 바퀴 돌린 뒤 라이어 모둠에 투표하고, 라이어 모둠은 진짜 제시어를 맞혀 점수를 얻습니다.'
+          ],
+          tip: '라이어 모둠은 자기가 라이어인 줄 모릅니다. 제시어는 모둠 기기에만 보이고 TV에는 판이 끝날 때까지 나오지 않아요. 비속어 필터를 피한 힌트는 [힌트판 보기]에서 눌러 가릴 수 있습니다.',
+          teacherUrl: 'https://class-game-hub.onrender.com/liar/teacher'
         }
       }
     ];
