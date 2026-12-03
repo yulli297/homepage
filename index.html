@@ -530,6 +530,50 @@
       flex-wrap: wrap;
     }
 
+    /* 접속 시 안내 팝업 */
+    .notice-box {
+      max-width: 520px;
+    }
+
+    .notice-icon {
+      font-size: 2.4rem;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .notice-box .modal-title {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .notice-list li {
+      display: flex;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .notice-list li .notice-emoji {
+      flex-shrink: 0;
+    }
+
+    .notice-box .modal-actions {
+      justify-content: space-between;
+    }
+
     /* Render 서버 깨우기 모달 */
     .wakeup-box {
       text-align: center;
@@ -754,6 +798,27 @@
         <p id="guideTip"></p>
       </div>
       <div class="modal-actions" id="guideActions"></div>
+    </div>
+  </div>
+
+  <!-- 모달 0: 접속 시 안내 팝업 ('오늘 그만 보기'를 누르면 그날은 다시 뜨지 않음) -->
+  <div class="modal-backdrop" id="noticeModal" aria-hidden="true">
+    <div class="modal-box notice-box" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+      <button class="modal-close" data-close-modal="noticeModal" aria-label="닫기">&times;</button>
+      <div class="notice-icon">📢</div>
+      <h2 class="modal-title" id="noticeTitle">공놀이에 오신 것을 환영해요!</h2>
+      <ul class="notice-list">
+        <li><span class="notice-emoji">🎒</span><span>공놀이는 수업에 바로 쓸 수 있는 <strong>무료 교실 웹앱 모음</strong>입니다. 따로 가입하지 않아도 돼요.</span></li>
+        <li><span class="notice-emoji">📖</span><span>각 카드의 <strong>[이용 방법]</strong>에서 수업 진행 순서와 교사용 화면을 확인할 수 있어요.</span></li>
+        <li><span class="notice-emoji">⏳</span><span>무료 서버를 쓰기 때문에 처음 접속할 때 <strong>30~50초</strong> 정도 걸릴 수 있어요. 수업 전에 미리 한 번 열어 두시면 좋아요.</span></li>
+        <li><span class="notice-emoji">💻</span><span>태블릿 <strong>가로 화면</strong>이나 PC에 맞춰 만들었어요.</span></li>
+        <li><span class="notice-emoji">🔒</span><span>여러 학교가 같은 서버를 함께 써요. 반 이름에는 <strong>학교 이름이나 학생 실명을 넣지 말아 주세요.</strong></span></li>
+        <li><span class="notice-emoji">✉️</span><span>오류나 문의는 화면 맨 아래 메일 주소나 인디스쿨 댓글로 남겨 주세요.</span></li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" id="noticeTodayBtn">오늘 그만 보기</button>
+        <button class="btn btn-primary" type="button" data-close-modal="noticeModal">닫기</button>
+      </div>
     </div>
   </div>
 
@@ -1357,6 +1422,26 @@
     renderFooter();
     renderSidebar();
     renderCards();
+
+    /* ---------- 접속 시 안내 팝업 ('오늘 그만 보기'는 한국 시간 기준 그날만) ---------- */
+    const noticeModal = document.getElementById('noticeModal');
+    const noticeTodayKey = 'd' + new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const NOTICE_STORAGE = 'gongnori-notice-hide';
+
+    noticeModal.addEventListener('click', (e) => {
+      if (e.target === noticeModal) closeModal(noticeModal);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && noticeModal.classList.contains('open')) closeModal(noticeModal);
+    });
+    document.getElementById('noticeTodayBtn').addEventListener('click', () => {
+      try { localStorage.setItem(NOTICE_STORAGE, noticeTodayKey); } catch (e) {}
+      closeModal(noticeModal);
+    });
+
+    let hideNoticeToday = false;
+    try { hideNoticeToday = localStorage.getItem(NOTICE_STORAGE) === noticeTodayKey; } catch (e) {}
+    if (!hideNoticeToday) openModal(noticeModal);
   </script>
 
   <!-- 방문자 수 (Firebase Realtime Database, 서비스 계정 키 없이 사용) -->
