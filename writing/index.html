@@ -43,6 +43,7 @@ button.b{min-height:48px;padding:0 20px;border-radius:10px;border:1.5px solid va
 button.main{background:var(--accent);border-color:var(--accent);color:#fff}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .done .time{color:var(--accent)}
+.tset{display:flex;align-items:center;gap:8px}.tset .nav{font-size:22px;line-height:1}.tset .nav:disabled{opacity:.35;cursor:default}
 section{margin-top:26px}
 details{background:var(--paper);border-radius:8px;border:1px solid color-mix(in srgb,var(--line) 60%,transparent);margin-top:10px}
 summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:44px}
@@ -60,7 +61,7 @@ input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;
 <body>
 <div class="wrap">
 <header>
-  <h1>오늘의 1분 글쓰기</h1>
+  <h1>오늘의 글쓰기 주제</h1>
   <div class="date"><button class="nav" id="prev" aria-label="이전 날">◀</button><b id="dlabel"></b><button class="nav" id="next" aria-label="다음 날">▶</button></div>
 </header>
 
@@ -74,7 +75,7 @@ input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;
 </div>
 
 <div class="controls" id="ctl">
-  <span class="time" id="time">1:00</span>
+  <div class="tset"><button class="nav" id="minus" aria-label="30초 줄이기">−</button><span class="time" id="time">1:00</span><button class="nav" id="plus" aria-label="30초 늘리기">+</button></div>
   <button class="b main" id="start">시작</button>
   <button class="b" id="reset">다시</button>
   <button class="b" id="reroll">다른 주제 뽑기</button>
@@ -388,9 +389,13 @@ sd.onchange=()=>{if(!sd.value)return;startStr=sd.value;store('owt-start',startSt
 ['sumS','sumE','winS'].forEach(k=>$(k).onchange=()=>{if(!$(k).value)return;vac[k]=$(k).value;store('owt-'+k+'-'+parse(startStr).getFullYear(),vac[k]);temp=null;view=weekday(realToday());render()});
 
 // 1분 타이머
-const LEN=60;let left=LEN,tick=null,actx=null;
+let LEN=Math.min(600,Math.max(30,Number(store('owt-len'))||60)),left=LEN,tick=null,actx=null;
 const bar=$('bar');
-function show(){$('time').textContent=Math.floor(left/60)+':'+pad(left%60);$('ctl').classList.toggle('done',left===0)}
+function show(){$('time').textContent=Math.floor(left/60)+':'+pad(left%60);$('ctl').classList.toggle('done',left===0);
+  const busy=tick!=null||left!==LEN;$('minus').disabled=busy||LEN<=30;$('plus').disabled=busy||LEN>=600}
+// 시간 조절: 30초 단위, 30초~10분, 기기에 기억
+const setLen=d=>{LEN=Math.min(600,Math.max(30,LEN+d));store('owt-len',String(LEN));left=LEN;show()};
+$('minus').onclick=()=>setLen(-30);$('plus').onclick=()=>setLen(30);
 function beep(){try{if(!actx)return;[0,0.35,0.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.3);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.3)})}catch(e){}}
 function resetTimer(){clearInterval(tick);tick=null;left=LEN;bar.style.transition='none';bar.style.transform='scaleX(0)';$('start').textContent='시작';show()}
 $('start').onclick=()=>{
@@ -399,7 +404,7 @@ $('start').onclick=()=>{
   if(left===0)resetTimer();
   $('start').textContent='멈춤';
   requestAnimationFrame(()=>{bar.style.transition=`transform ${left}s linear`;bar.style.transform='scaleX(1)'});
-  tick=setInterval(()=>{left--;show();if(left<=0){clearInterval(tick);tick=null;$('start').textContent='시작';beep()}},1000);
+  tick=setInterval(()=>{left--;show();if(left<=0){clearInterval(tick);tick=null;$('start').textContent='시작';beep()}},1000);show();
 };
 $('reset').onclick=resetTimer;
 
