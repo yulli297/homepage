@@ -85,14 +85,6 @@ input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;
 <section>
   <details id="histBox"><summary>지금까지 나온 주제</summary><ul class="list" id="hist"></ul></details>
   <details><summary>전체 주제 목록 (<span id="total"></span>개)</summary><ul class="list" id="all"></ul></details>
-  <details><summary>설정</summary>
-    <div class="set">
-      <label>학년 시작일 <input type="date" id="startDate"></label>
-      <label>여름방학 <input type="date" id="sumS"> ~ <input type="date" id="sumE"></label>
-      <label>겨울방학 시작일 <input type="date" id="winS"></label>
-      <p class="note">시작일부터 수업하는 평일마다 주제가 하나씩 정해집니다. 주말·공휴일·방학에는 주제가 넘어가지 않고, 다음 등교일 주제를 미리 보여 줍니다. 같은 날에는 어느 기기에서 열어도 같은 주제가 나오고, 한 바퀴 돌기 전에는 겹치지 않아요. 계절 주제는 맞는 달에만, 한 해 돌아보기 주제는 12~1월에만 나옵니다.</p>
-    </div>
-  </details>
 </section>
 </div>
 
@@ -319,13 +311,13 @@ const WD='일월화수목금토';
 const fmt=d=>`${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`;
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function defaultStart(){const t=new Date();const y=t.getMonth()>=2?t.getFullYear():t.getFullYear()-1;return ymd(new Date(y,2,2))}
-let startStr=store('owt-start')||defaultStart();
+let startStr=defaultStart();
 // 방학: 학년 시작 연도 기준 기본값 (여름 7/24~8/23, 겨울 1/15부터)
 const vac={};
 function loadVac(){const y=parse(startStr).getFullYear();
-  vac.sumS=store('owt-sumS-'+y)||ymd(new Date(y,6,24));
-  vac.sumE=store('owt-sumE-'+y)||ymd(new Date(y,7,23));
-  vac.winS=store('owt-winS-'+y)||ymd(new Date(y+1,0,15));}
+  vac.sumS=ymd(new Date(y,6,24));
+  vac.sumE=ymd(new Date(y,7,23));
+  vac.winS=ymd(new Date(y+1,0,15));}
 loadVac();
 // 공휴일 (양력 고정 + 2026~2027 음력 공휴일·대체공휴일)
 const FIXED=['01-01','03-01','05-05','06-06','08-15','10-03','10-09','12-25'];
@@ -383,10 +375,6 @@ $('today').onclick=()=>{view=weekday(realToday());temp=null;resetTimer();render(
 $('reroll').onclick=()=>{
   if(temp!=null){temp=null}else{const cur=schedule(view).slice(-1)[0].i;let r;do{r=Math.floor(Math.random()*TOPICS.length)}while(r===cur);temp=r}
   resetTimer();render()};
-const sd=$('startDate');
-const vin=()=>{sd.value=startStr;$('sumS').value=vac.sumS;$('sumE').value=vac.sumE;$('winS').value=vac.winS};vin();
-sd.onchange=()=>{if(!sd.value)return;startStr=sd.value;store('owt-start',startStr);loadVac();vin();temp=null;view=weekday(realToday());render()};
-['sumS','sumE','winS'].forEach(k=>$(k).onchange=()=>{if(!$(k).value)return;vac[k]=$(k).value;store('owt-'+k+'-'+parse(startStr).getFullYear(),vac[k]);temp=null;view=weekday(realToday());render()});
 
 // 1분 타이머
 let LEN=Math.min(600,Math.max(30,Number(store('owt-len'))||60)),left=LEN,tick=null,actx=null;
