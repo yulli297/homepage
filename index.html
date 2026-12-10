@@ -957,9 +957,77 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
 .intro-title{line-height:1.18;font-size:clamp(2.4rem,4.8vw,4rem)}
 .panel-title{font-size:1.85rem}
 .app-card h3,.card-title{font-size:1.15rem!important}
+
+/* =====================================================================
+   스크랩북 스타일 (body.s4)
+   ===================================================================== */
+body.s4{--kraft:#e9d9bd;--ink-b:#3a2c1c;--ink-b2:#5b4a35;--card:#fffdf7;
+  background:var(--kraft)!important;
+  background-image:radial-gradient(rgba(120,90,50,.13) 1px,transparent 1.3px),radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.3px)!important;
+  background-size:15px 15px,23px 23px!important;background-position:0 0,7px 9px!important;color:var(--ink-b)}
+body.s4 .topbar{background:var(--ink-b);border-bottom:none}
+body.s4 .wordmark{color:#f6ecd9}
+body.s4 .teacher-btn{color:#f6ecd9;border-color:#f6ecd9}
+body.s4 .teacher-btn:hover{background:rgba(246,236,217,.12)}
+body.s4 .teacher-btn.on{background:#f6ecd9;color:var(--ink-b)}
+body.s4 .intro-kicker{display:inline-block;background:var(--card);padding:4px 12px;transform:rotate(-1.5deg);box-shadow:2px 2px 0 rgba(0,0,0,.1);color:var(--ink-b2)}
+body.s4 .intro-title{color:var(--ink-b)}
+body.s4 .intro-title span::after{height:.9em;bottom:-.02em;border-radius:50%;opacity:.85;left:-.12em;right:-.12em}
+body.s4 .intro-desc{color:var(--ink-b2)}
+body.s4 .intro-stat span{color:var(--ink-b2);border-left-color:#b49a75}
+body.s4 .shot{border:none;border-radius:2px;padding:10px 10px 30px;background:var(--card);box-shadow:0 6px 14px rgba(58,44,28,.22)}
+body.s4 .shot img{border-radius:0}
+body.s4 .shot-1{transform:rotate(-4deg)}body.s4 .shot-2{transform:rotate(3deg)}body.s4 .shot-3{transform:rotate(-1deg)}body.s4 .shot-4{transform:rotate(3deg)}body.s4 .shot-5{transform:rotate(-3deg)}
+body.s4 .shot::before{content:'';position:absolute;top:-10px;left:50%;width:80px;height:22px;margin-left:-40px;background:repeating-linear-gradient(45deg,rgba(240,164,204,.85) 0 6px,rgba(255,255,255,.7) 6px 12px);transform:rotate(3deg)}
+body.s4 .category-nav{border-top:none}
+body.s4 .cat-btn{background:var(--card)!important;border:none!important;border-radius:4px!important;color:var(--ink-b)!important;box-shadow:2px 3px 0 rgba(58,44,28,.2)!important}
+body.s4 .cat-btn:nth-child(odd){transform:rotate(-1deg)}body.s4 .cat-btn:nth-child(even){transform:rotate(.8deg)}
+body.s4 .cat-btn:hover{background:#fff!important}
+body.s4 .cat-btn.active{background:var(--ink-b)!important;color:var(--card)!important}
+body.s4 .card-grid{gap:22px!important}
+body.s4 .subject-panel{background:rgba(255,250,238,.45)!important;border:2px dashed rgba(58,44,28,.28);border-radius:8px;padding:22px 24px 30px}
+body.s4 .panel-head{margin-bottom:26px}
+body.s4 .panel-no{color:var(--ink-b2)}
+body.s4 .panel-count{color:var(--ink-b2)}
+body.s4 .panel-title{background:var(--pc);padding:4px 18px 6px;border-radius:999px;border:3px solid #fff;box-shadow:2px 3px 0 rgba(58,44,28,.25);transform:rotate(-2deg);display:inline-block}
+body.s4 .panel-korean{--pc:var(--p-korean)}body.s4 .panel-math{--pc:var(--p-math)}body.s4 .panel-art{--pc:var(--p-art)}body.s4 .panel-play{--pc:var(--p-play)}
+body.s4 .panel-grid{gap:22px}
+body.s4 .app-card{background:var(--card)!important;border-radius:2px!important;padding:12px 12px 16px!important;box-shadow:0 6px 14px rgba(58,44,28,.2)!important;position:relative;transition:transform .2s ease-out!important}
+body.s4 .panel-grid .app-card:nth-child(3n+1){transform:rotate(-.6deg)}body.s4 .panel-grid .app-card:nth-child(3n+2){transform:rotate(.5deg)}body.s4 .panel-grid .app-card:nth-child(3n){transform:rotate(-.3deg)}
+body.s4 .app-card:hover{transform:rotate(0) translateY(-4px)!important}
+body.s4 .app-card::before{content:'';position:absolute;top:-11px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(255,236,150,.8);transform:rotate(-3deg);z-index:2}
+body.s4 .card-thumb{border-radius:0!important}
+body.s4 .badge{border-color:#d3c4aa!important;color:var(--ink-b2)!important}
+body.s4 .card-title{color:var(--ink-b)!important}
+body.s4 .btn{border-radius:6px!important}
+body.s4 .btn-guide{border:2px solid var(--ink-b)!important;color:var(--ink-b)!important;background:transparent!important}
+body.s4 .btn-guide:hover{background:#f4ead8!important}
+body.s4 .btn-start{background:var(--ink-b)!important;border:2px solid var(--ink-b)!important}
+body.s4 .btn-start:hover{background:#000!important}
+body.s4 .btn-teacher{border:2px dashed var(--ink-b)!important;color:var(--ink-b)!important;background:#fff!important}
+body.s4 .card-teacher-mark{color:var(--ink-b2)!important}
+body.s4 .site-footer{border-top:2px dashed rgba(58,44,28,.35)!important;color:var(--ink-b)}
+body.s4 .visit-counter{background:var(--card)!important}
+/* 창(이용 방법·안내·서버 연결·비밀번호)도 같은 느낌으로 */
+body.s4 .modal-backdrop{background:rgba(58,44,28,.45)}
+body.s4 .modal-box{background:var(--card);border-radius:4px;box-shadow:0 18px 40px rgba(58,44,28,.35);position:relative}
+body.s4 .modal-box::before{content:'';position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(255,236,150,.85);transform:rotate(-2deg)}
+body.s4 .modal-title{color:var(--ink-b)}
+body.s4 .btn-primary{background:var(--ink-b)!important;color:#fff!important}
+body.s4 .btn-primary:hover{background:#000!important}
+body.s4 .btn-secondary{background:transparent!important;border:2px solid var(--ink-b)!important;color:var(--ink-b)!important}
+body.s4 .guide-tip-box{background:#f6ecd9;border-left-color:#c9a46a;color:var(--ink-b)}
+body.s4 .notice-list li{background:#f6ecd9}
+body.s4 .progress-track{background:#efe3cc}
+body.s4 .progress-bar{background:repeating-linear-gradient(45deg,#c9a46a 0 10px,#d9b97f 10px 20px)}
+body.s4 .wakeup-status{color:var(--ink-b2)}
+body.s4 .pw-input:focus{outline-color:#c9a46a}
+@media (max-width:768px){body.s4 .panel-grid{gap:18px}}
+
+.title-tag{font-family:'Pretendard Variable','Pretendard',sans-serif;font-size:.78em;font-weight:700;color:#8a6a3f;white-space:nowrap;letter-spacing:0}
 </style>
 </head>
-<body>
+<body class="s4">
   <!-- 상단 라벤더 그라데이션 배너 -->
   <header class="topbar">
     <div class="topbar-inner">
@@ -1108,10 +1176,16 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
       { id: 'play',   label: '놀이' }
     ];
 
+    // 선생님 모드가 꺼져 있으면 teacherOnly 앱은 빼고 보여 줍니다.
+    function visibleApps() {
+      return teacherMode ? APPS_DATA : APPS_DATA.filter((app) => !app.teacherOnly);
+    }
+
     const APPS_DATA = [
       {
         id: 'dungeon-card',
         title: '수학 카드 대전',
+        teacherTag: '단원 마무리', // 선생님 모드에서만 제목 옆에 보여요
         category: 'math',
         hosting: 'render',
         url: 'https://class-game-hub.onrender.com/card/',
@@ -1135,6 +1209,7 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
       {
         id: 'math-defense',
         title: '수학 성벽 디펜스',
+        teacherTag: '단원 마무리',
         category: 'math',
         hosting: 'static',
         url: 'https://yulli297.github.io/math-defence-game/',
@@ -1158,6 +1233,7 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
       {
         id: 'hexmath',
         title: '수학 땅 따먹기',
+        teacherTag: '차시 복습',
         category: 'math',
         hosting: 'render',
         url: 'https://class-game-hub.onrender.com/hexmath/',
@@ -1226,6 +1302,7 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
       },
       {
         id: 'one-minute-writing',
+        teacherOnly: true, // 학생 화면에서는 숨기고 선생님 모드에서만 보여요
         title: '글쓰기 주제 생성기',
         category: 'korean',
         hosting: 'static',
@@ -1365,8 +1442,8 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
     function renderSidebar() {
       categoryNav.innerHTML = CATEGORIES.map((cat) => {
         const count = cat.id === 'all'
-          ? APPS_DATA.length
-          : APPS_DATA.filter((app) => app.category === cat.id).length;
+          ? visibleApps().length
+          : visibleApps().filter((app) => app.category === cat.id).length;
         const isActive = currentCategory === cat.id;
 
         return `
@@ -1388,8 +1465,8 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
 
     function renderCards() {
       const filtered = currentCategory === 'all'
-        ? APPS_DATA
-        : APPS_DATA.filter((app) => app.category === currentCategory);
+        ? visibleApps()
+        : visibleApps().filter((app) => app.category === currentCategory);
 
       if (filtered.length === 0) {
         const label = getCategoryLabel(currentCategory);
@@ -1426,7 +1503,7 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
               <span class="badge badge-cat-${app.category}">${catLabel}</span>
               ${hostBadge}
             </div>
-            <h2 class="card-title">${app.title}</h2>
+            <h2 class="card-title">${app.title}${teacherMode && app.teacherTag ? ` <span class="title-tag">(${app.teacherTag})</span>` : ''}</h2>
             <p class="card-desc">${app.description}</p>
             ${teacherMode && app.guide.teacherUrl ? `<p class="card-teacher-mark">선생님 화면에서 반을 열고 시작해요</p>` : ''}
             <div class="card-actions">
@@ -1440,12 +1517,13 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
       };
 
       // 과목마다 색 블록(패널)으로 묶어서 보여 줍니다. 패널 너비는 게임 수에 맞춰 바뀌어요.
-      const cats = CATEGORIES.filter((cat) => cat.id !== 'all' && (currentCategory === 'all' || cat.id === currentCategory));
-      cardGrid.innerHTML = cats.map((cat) => {
-        const group = APPS_DATA.filter((app) => app.category === cat.id);
-        if (group.length === 0) return '';
+      const cats = CATEGORIES.filter((cat) => cat.id !== 'all' && (currentCategory === 'all' || cat.id === currentCategory))
+        .map((cat) => ({ cat, group: visibleApps().filter((app) => app.category === cat.id) }))
+        .filter((item) => item.group.length > 0);
+      // 과목마다 한 줄씩 차지합니다. 카드 크기는 게임 수와 상관없이 같아요.
+      cardGrid.innerHTML = cats.map(({ cat, group }, i) => {
         const no = String(CATEGORIES.findIndex((c) => c.id === cat.id)).padStart(2, '0');
-        const span = currentCategory === 'all' ? Math.min(group.length, 3) : 3;
+        const span = 3;
         return `
           <section class="subject-panel panel-${cat.id} span-${span}">
             <header class="panel-head">
@@ -1453,7 +1531,7 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
               <h2 class="panel-title">${cat.label}</h2>
               <span class="panel-count">${group.length}개</span>
             </header>
-            <div class="panel-grid cols-${span}">
+            <div class="panel-grid cols-3">
               ${group.map(cardHtml).join('')}
             </div>
           </section>
@@ -1787,7 +1865,9 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
       teacherMode = on;
       try { localStorage.setItem(TEACHER_STORAGE, on ? '1' : '0'); } catch (e) {}
       applyTeacherToggle();
+      renderSidebar();
       renderCards();
+      renderIntroStat();
     }
     function applyTeacherToggle() {
       teacherToggle.classList.toggle('on', teacherMode);
@@ -1817,14 +1897,18 @@ body{background:var(--paper)!important;background-image:none!important;letter-sp
     applyTeacherToggle();
 
     // 첫 화면 오른쪽: 게임 화면 사진을 비스듬히 겹쳐 놓기
-    (function renderIntro() {
-      const shots = APPS_DATA.filter((a) => a.thumbnail).slice(0, 5);
+    (function renderCollage() {
+      const shots = APPS_DATA.filter((a) => a.thumbnail && !a.teacherOnly).slice(0, 5);
       document.getElementById('introCollage').innerHTML = shots.map((a, i) =>
         `<figure class="shot shot-${i + 1}"><img src="${a.thumbnail}" alt="" loading="lazy" /></figure>`).join('');
-      const counts = CATEGORIES.filter((c) => c.id !== 'all')
-        .map((c) => `${c.label} ${APPS_DATA.filter((a) => a.category === c.id).length}`).join(' · ');
-      document.getElementById('introStat').innerHTML = `<b>${APPS_DATA.length}</b>가지 놀이 <span>${counts}</span>`;
     })();
+    function renderIntroStat() {
+      const apps = visibleApps();
+      const counts = CATEGORIES.filter((c) => c.id !== 'all')
+        .map((c) => `${c.label} ${apps.filter((a) => a.category === c.id).length}`).join(' · ');
+      document.getElementById('introStat').innerHTML = `<b>${apps.length}</b>가지 놀이 <span>${counts}</span>`;
+    }
+    renderIntroStat();
 
     // 초기 렌더링
     renderFooter();
