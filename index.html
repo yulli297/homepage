@@ -6,7 +6,7 @@
   <title>공놀이 - 공부와 놀이를 이어주는 곳</title>
 
   <!-- 본문 가독성을 위한 Pretendard 웹폰트 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
   <style>
     /* 제목용 카페24 써라운드 폰트
@@ -15,7 +15,7 @@
       font-family: 'Cafe24Ssurround';
       src:
         /* url('./Cafe24Ssurround-v2.0.woff2') format('woff2'), */
-        url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff') format('woff');
+        url('https://cdn.jsdelivr.net/npm/@noonnu/cafe24-ssurround@0.1.0/fonts/cafe24ssurround-normal.woff') format('woff');
       font-weight: normal;
       font-style: normal;
       font-display: swap;
@@ -225,6 +225,49 @@
       gap: 24px;
     }
 
+    /* 과목별 구분선 (전체 보기) */
+    .cat-section {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .cat-section:first-child { margin-top: 0; }
+    .cat-section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--cat-color);
+      white-space: nowrap;
+    }
+    .cat-section-title::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: var(--cat-color);
+    }
+    .cat-section-count {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .cat-section::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--cat-color), transparent);
+      opacity: 0.45;
+    }
+    .cat-section-korean { --cat-color: var(--cat-korean); }
+    .cat-section-math   { --cat-color: var(--cat-math); }
+    .cat-section-art    { --cat-color: var(--cat-art); }
+    .cat-section-play   { --cat-color: var(--cat-play); }
+
     /* 개별 앱 카드 */
     .app-card {
       background: var(--surface);
@@ -381,6 +424,66 @@
 
     .btn-secondary:hover {
       background: #e2e8f0;
+    }
+
+    /* ==================== 선생님 모드 스위치 ==================== */
+    .teacher-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 9px 14px 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .teacher-toggle:hover { background: rgba(255, 255, 255, 0.32); }
+    .toggle-track {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      transition: background 0.18s ease;
+    }
+    .toggle-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.18s ease;
+    }
+    .teacher-toggle.on {
+      background: #ffffff;
+      color: var(--brand-purple);
+      border-color: #ffffff;
+    }
+    .teacher-toggle.on .toggle-track { background: var(--brand-purple); }
+    .teacher-toggle.on .toggle-knob { transform: translateX(18px); }
+
+    .btn-teacher {
+      flex: 1;
+      background: #1e293b;
+      color: #ffffff;
+    }
+    .btn-teacher:hover { filter: brightness(1.25); }
+
+    .card-teacher-mark {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand-purple);
+      margin: -8px 0 10px;
     }
 
     /* ==================== 준비 중 (빈 카테고리) ==================== */
@@ -735,28 +838,150 @@
         gap: 18px;
       }
     }
-  </style>
+  
+/* =====================================================================
+   NEW: 종이 블록 디자인 (21st.dev 'Bento Grid' 색감 + 'Daytake' 첫 화면 참고)
+   ===================================================================== */
+:root{
+  --paper:#F8F6F1; --paper-2:#EEE9E1; --ink:#26282d; --ink-2:#52565e;
+  --p-korean:#F0A4CC; --p-math:#95BAE8; --p-art:#F1D369; --p-play:#A8BC75;
+  --bg-page:#F8F6F1; --text-main:#26282d; --text-sub:#52565e; --brand-purple:#26282d; --brand-purple-dark:#000;
+}
+body{background:var(--paper)!important;background-image:none!important;letter-spacing:-.01em}
+.hero-banner{display:none}
+
+/* 상단 줄 */
+.topbar{border-bottom:1.5px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:20}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.wordmark{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:900;color:var(--ink);text-decoration:none;letter-spacing:-.04em}
+.wm-blocks{display:grid;grid-template-columns:repeat(3,10px);gap:3px}
+.wm-blocks i{display:block;width:10px;height:20px;border-radius:3px}
+.wm-blocks i:nth-child(1){background:var(--p-korean)}.wm-blocks i:nth-child(2){background:var(--p-art);height:14px;align-self:end}.wm-blocks i:nth-child(3){background:var(--p-math)}
+.teacher-toggle{background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:7px 10px 7px 16px;backdrop-filter:none;font-size:.95rem}
+.teacher-toggle:hover{background:var(--paper-2)}
+.toggle-track{background:#d9d3c7}
+.toggle-knob{box-shadow:none}
+.teacher-toggle.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.teacher-toggle.on .toggle-track{background:var(--p-art)}
+.teacher-toggle.on .toggle-knob{background:var(--ink)}
+
+/* 첫 화면 */
+.intro{width:100%;box-sizing:border-box;max-width:1280px;margin:0 auto;padding:56px 32px 28px;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.intro-kicker{font-size:1rem;font-weight:700;color:var(--ink-2);margin-bottom:14px}
+.intro-title{font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.08;font-weight:900;letter-spacing:-.055em;color:var(--ink)}
+.intro-title span{position:relative;z-index:0}
+.intro-title span::after{content:'';position:absolute;left:-.04em;right:-.04em;bottom:.06em;height:.36em;z-index:-1;border-radius:3px}
+.intro-title span:nth-of-type(1)::after{background:var(--p-korean)}
+.intro-title span:nth-of-type(2)::after{background:var(--p-art)}
+.intro-title span:nth-of-type(3)::after{background:var(--p-math)}
+.intro-desc{margin-top:22px;font-size:1.08rem;line-height:1.7;color:var(--ink-2)}
+.intro-stat{margin-top:26px;display:flex;align-items:baseline;gap:10px;font-weight:700;color:var(--ink)}
+.intro-stat b{font-size:2.2rem;font-weight:900;letter-spacing:-.04em}
+.intro-stat span{font-weight:600;color:var(--ink-2);padding-left:10px;border-left:1.5px solid #cfc8bb}
+.intro-collage{position:relative;height:380px}
+.shot{position:absolute;margin:0;background:#fff;padding:7px;border-radius:14px;border:1.5px solid var(--ink);transition:transform .25s ease-out}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.shot-1{width:58%;left:2%;top:4%;transform:rotate(-6deg);z-index:2}
+.shot-2{width:50%;right:0;top:0;transform:rotate(5deg);z-index:1}
+.shot-3{width:54%;left:22%;top:38%;transform:rotate(-1deg);z-index:4}
+.shot-4{width:42%;left:-2%;bottom:0;transform:rotate(4deg);z-index:3}
+.shot-5{width:44%;right:-1%;bottom:4%;transform:rotate(-4deg);z-index:3}
+.intro-collage:hover .shot-3{transform:rotate(0) translateY(-6px)}
+
+/* 과목 필터 줄 (기존 사이드바를 가로로) */
+.main-layout{flex-direction:column!important;align-items:stretch!important;max-width:1280px!important;padding:0 32px!important;gap:22px!important}
+.sidebar{position:static!important;width:100%!important;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important}
+.category-nav{width:100%;flex-direction:row!important;flex-wrap:wrap;gap:8px!important;border-top:1.5px solid var(--ink);padding-top:18px}
+.cat-btn{width:auto!important;border:1.5px solid var(--ink)!important;border-radius:999px!important;padding:8px 16px!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;gap:10px!important;font-size:1rem}
+.cat-btn:hover{background:var(--paper-2)!important}
+.cat-btn.active{background:var(--ink)!important;color:var(--paper)!important}
+.cat-count{background:transparent!important;color:inherit!important;opacity:.6;padding:0!important}
+
+/* 과목 패널 */
+.card-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+.subject-panel{border-radius:28px;padding:22px 22px 24px;min-width:0}
+.span-3{grid-column:span 3}.span-2{grid-column:span 2}.span-1{grid-column:span 1}
+.panel-korean{background:var(--p-korean)}.panel-math{background:var(--p-math)}.panel-art{background:var(--p-art)}.panel-play{background:var(--p-play)}
+.panel-head{display:flex;align-items:baseline;gap:12px;margin:2px 4px 18px}
+.panel-no{font-size:.9rem;font-weight:700;color:rgba(38,40,45,.6);font-variant-numeric:tabular-nums}
+.panel-title{font-size:2rem;font-weight:900;letter-spacing:-.05em;color:var(--ink)}
+.panel-count{margin-left:auto;font-size:.95rem;font-weight:700;color:rgba(38,40,45,.65)}
+.panel-grid{display:grid;gap:14px}
+.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols-1{grid-template-columns:1fr}
+
+/* 카드 */
+.app-card{background:#fffdf9!important;border:none!important;border-radius:18px!important;box-shadow:none!important;padding:12px!important;transition:transform .2s ease-out!important}
+.app-card:hover{transform:translateY(-3px)!important;box-shadow:none!important}
+.card-thumb{border-radius:11px!important;border:none!important;background:var(--paper-2)!important}
+.app-card h3,.card-title{font-weight:800!important;letter-spacing:-.03em;color:var(--ink)!important}
+.badge{border-radius:999px!important;background:transparent!important;border:1.2px solid #cfc8bb!important;color:var(--ink-2)!important;font-weight:700!important}
+.btn{border-radius:12px!important;box-shadow:none!important;font-weight:800!important}
+.btn-guide{background:transparent!important;border:1.5px solid var(--ink)!important;color:var(--ink)!important}
+.btn-guide:hover{background:var(--paper-2)!important}
+.btn-start{background:var(--ink)!important;color:#fff!important;border:1.5px solid var(--ink)!important}
+.btn-start:hover{filter:none!important;background:#000!important}
+.btn-teacher{background:#fff!important;color:var(--ink)!important;border:1.5px dashed var(--ink)!important}
+.card-teacher-mark{color:var(--ink-2)!important;font-weight:700}
+.btn:focus-visible,.cat-btn:focus-visible,.teacher-toggle:focus-visible,.wordmark:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.site-footer{background:transparent!important;border-top:1.5px solid var(--ink)!important;margin-top:56px}
+.visit-counter{background:var(--paper-2)!important;color:var(--ink)!important;border:none!important}
+.main-layout{width:100%;box-sizing:border-box}
+
+@media (max-width:1100px){
+  .intro{grid-template-columns:1fr}.intro-collage{height:320px;max-width:620px}
+  .card-grid{grid-template-columns:1fr!important}.subject-panel{grid-column:auto!important}
+}
+@media (max-width:768px){
+  .topbar-inner,.intro,.main-layout{padding-left:18px!important;padding-right:18px!important}
+  .intro-collage{display:none}
+  .cols-3,.cols-2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.teacher-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:.95rem;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+.teacher-btn:hover{background:var(--paper-2)}
+.teacher-btn.on{background:var(--ink);color:var(--paper)}
+.teacher-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pw-box{max-width:420px}
+.pw-desc{color:var(--ink-2);line-height:1.6;margin:8px 0 18px}
+.pw-label{display:block;font-weight:800;margin-bottom:6px}
+.pw-input{width:100%;box-sizing:border-box;font:inherit;font-size:1.1rem;padding:12px 14px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;letter-spacing:.15em}
+.pw-input:focus{outline:3px solid var(--p-math);outline-offset:1px}
+.pw-error{min-height:1.4em;color:#c0362c;font-weight:700;margin:8px 0 4px}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* 제목류는 기존처럼 카페24 써라운드, 본문은 프리텐다드 */
+.wordmark,.intro-title,.panel-title,.intro-stat b,.app-card h3,.card-title,.modal-title,.teacher-btn .tm-label,.cat-btn{
+  font-family:'Cafe24Ssurround','Pretendard Variable','Pretendard',sans-serif!important;font-weight:normal!important;letter-spacing:0!important}
+.intro-title{line-height:1.18;font-size:clamp(2.4rem,4.8vw,4rem)}
+.panel-title{font-size:1.85rem}
+.app-card h3,.card-title{font-size:1.15rem!important}
+</style>
 </head>
 <body>
   <!-- 상단 라벤더 그라데이션 배너 -->
-  <header class="hero-banner">
-    <div class="hero-inner">
-      <h1 class="acrostic-title" aria-label="공부와 놀이를 이어주는 곳, 공놀이">
-        <span class="acrostic-line">
-          <span class="tile tile-gong">공</span>
-          <span class="rest-text">부와</span>
-        </span>
-        <span class="acrostic-line">
-          <span class="tile tile-nol">놀</span>
-          <span class="rest-text">이를</span>
-        </span>
-        <span class="acrostic-line">
-          <span class="tile tile-i">이</span>
-          <span class="rest-text">어주는 곳</span>
-        </span>
-      </h1>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="./" aria-label="공놀이 처음으로">
+        <span class="wm-blocks" aria-hidden="true"><i></i><i></i><i></i></span>
+        공놀이
+      </a>
+      <button class="teacher-btn" id="teacherToggle" type="button" aria-pressed="false">
+        <svg class="tm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="tm-label">선생님 모드</span>
+      </button>
     </div>
   </header>
+
+  <section class="intro">
+    <div class="intro-text">
+      <p class="intro-kicker">교실에서 바로 꺼내 쓰는 수업 놀이</p>
+      <h1 class="intro-title"><span>공</span>부와 <span>놀</span>이를<br><span>이</span>어주는 곳</h1>
+      <p class="intro-desc">로그인 없이 반 이름만 정하면 바로 시작해요.<br>TV에 띄우고, 학생들은 태블릿으로 들어와요.</p>
+      <p class="intro-stat" id="introStat"></p>
+    </div>
+    <div class="intro-collage" id="introCollage" aria-hidden="true"></div>
+  </section>
 
   <!-- 메인 콘텐츠 (좌측 사이드바 + 우측 카드 그리드) -->
   <main class="main-layout">
@@ -822,6 +1047,24 @@
         <button class="btn btn-secondary" type="button" id="noticeTodayBtn">오늘 그만 보기</button>
         <button class="btn btn-primary" type="button" data-close-modal="noticeModal">닫기</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 선생님 모드 비밀번호 -->
+  <div class="modal-backdrop" id="teacherModal" aria-hidden="true">
+    <div class="modal-box pw-box" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+      <button class="modal-close" data-close-modal="teacherModal" aria-label="닫기">&times;</button>
+      <h2 class="modal-title" id="pwTitle">선생님 모드</h2>
+      <p class="pw-desc">비밀번호를 넣으면 카드마다 <b>선생님 화면 열기</b> 버튼이 나와요. 이 기기에서는 끌 때까지 계속 켜져 있어요.</p>
+      <form id="pwForm" autocomplete="off">
+        <label class="pw-label" for="pwInput">비밀번호</label>
+        <input class="pw-input" id="pwInput" type="password" autocomplete="off" />
+        <p class="pw-error" id="pwError" role="alert"></p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-modal="teacherModal">취소</button>
+          <button class="btn btn-primary" type="submit">확인</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1079,6 +1322,11 @@
        ===================================================================== */
 
     let currentCategory = 'all';
+    let teacherMode = false;
+    try {
+      const params = new URLSearchParams(location.search);
+      teacherMode = localStorage.getItem('gongnori-teacher-mode') === '1';
+    } catch (e) {}
     let wakeupAbortController = null;
     let wakeupTimerId = null;
 
@@ -1110,7 +1358,7 @@
       if (SITE_CONFIG.feedbackUrl) {
         footerLinks.innerHTML = `수업 중 오류 제보나 의견이 있으신가요? <a href="${SITE_CONFIG.feedbackUrl}" target="_blank" rel="noopener noreferrer">${SITE_CONFIG.feedbackLabel}</a>`;
       } else {
-        footerLinks.textContent = '전국 선생님과 학생이 함께 즐기는 교실 웹앱 허브';
+        footerLinks.textContent = '선생님과 학생이 함께 즐기는 교실 웹앱 허브';
       }
     }
 
@@ -1161,11 +1409,11 @@
         return;
       }
 
-      cardGrid.innerHTML = filtered.map((app) => {
+      const cardHtml = (app) => {
         const catLabel = getCategoryLabel(app.category);
         const hostBadge = app.hosting === 'render'
-          ? `<span class="badge badge-render">🚀 서버 연결</span>`
-          : `<span class="badge badge-static">⚡ 바로 시작</span>`;
+          ? `<span class="badge badge-render">서버 연결</span>`
+          : `<span class="badge badge-static">바로 시작</span>`;
 
         const thumbHtml = app.thumbnail
           ? `<img src="${app.thumbnail}" alt="${app.title} 썸네일" onerror="this.parentElement.innerHTML='<span class=\\'thumb-fallback\\'>${app.fallbackEmoji || '🎮'}</span>';" />`
@@ -1180,11 +1428,35 @@
             </div>
             <h2 class="card-title">${app.title}</h2>
             <p class="card-desc">${app.description}</p>
+            ${teacherMode && app.guide.teacherUrl ? `<p class="card-teacher-mark">선생님 화면에서 반을 열고 시작해요</p>` : ''}
             <div class="card-actions">
               <button class="btn btn-guide" type="button" data-action="guide" data-id="${app.id}">이용 방법</button>
-              <button class="btn btn-start btn-cat-${app.category}" type="button" data-action="start" data-id="${app.id}">시작하기</button>
+              ${teacherMode && app.guide.teacherUrl
+                ? `<button class="btn btn-teacher" type="button" data-action="teacher" data-id="${app.id}">선생님 화면 열기</button>`
+                : `<button class="btn btn-start btn-cat-${app.category}" type="button" data-action="start" data-id="${app.id}">시작하기</button>`}
             </div>
           </article>
+        `;
+      };
+
+      // 과목마다 색 블록(패널)으로 묶어서 보여 줍니다. 패널 너비는 게임 수에 맞춰 바뀌어요.
+      const cats = CATEGORIES.filter((cat) => cat.id !== 'all' && (currentCategory === 'all' || cat.id === currentCategory));
+      cardGrid.innerHTML = cats.map((cat) => {
+        const group = APPS_DATA.filter((app) => app.category === cat.id);
+        if (group.length === 0) return '';
+        const no = String(CATEGORIES.findIndex((c) => c.id === cat.id)).padStart(2, '0');
+        const span = currentCategory === 'all' ? Math.min(group.length, 3) : 3;
+        return `
+          <section class="subject-panel panel-${cat.id} span-${span}">
+            <header class="panel-head">
+              <span class="panel-no">${no}</span>
+              <h2 class="panel-title">${cat.label}</h2>
+              <span class="panel-count">${group.length}개</span>
+            </header>
+            <div class="panel-grid cols-${span}">
+              ${group.map(cardHtml).join('')}
+            </div>
+          </section>
         `;
       }).join('');
 
@@ -1194,6 +1466,8 @@
           if (!app) return;
           if (btn.dataset.action === 'guide') {
             openGuideModal(app);
+          } else if (btn.dataset.action === 'teacher') {
+            launchApp(app, app.guide.teacherUrl);
           } else {
             launchApp(app);
           }
@@ -1234,12 +1508,14 @@
       actionsEl.innerHTML = '';
 
       if (app.guide.teacherUrl) {
-        const teacherLink = document.createElement('a');
+        const teacherLink = document.createElement('button');
         teacherLink.className = 'btn btn-secondary';
-        teacherLink.href = app.guide.teacherUrl;
-        teacherLink.target = '_blank';
-        teacherLink.rel = 'noopener noreferrer';
+        teacherLink.type = 'button';
         teacherLink.textContent = '교사용 화면 열기';
+        teacherLink.addEventListener('click', () => {
+          closeModal(guideModal);
+          launchApp(app, app.guide.teacherUrl);
+        });
         actionsEl.appendChild(teacherLink);
       }
 
@@ -1259,7 +1535,9 @@
     }
 
     /* ==================== 앱 실행 & Render 자동 깨우기 ==================== */
-    function launchApp(app) {
+    // targetUrl: 열 주소 (교사 화면이면 teacherUrl). 서버 깨우기는 같은 서버라 app.url 로 확인합니다.
+    function launchApp(app, targetUrl) {
+      const openUrl = targetUrl || app.url;
       if (isPlaceholderUrl(app.url)) {
         openPlaceholderNotice(app);
         return;
@@ -1267,12 +1545,12 @@
 
       // GitHub Pages 등 정적 웹앱은 즉시 새 탭으로 이동
       if (app.hosting !== 'render') {
-        window.open(app.url, '_blank', 'noopener,noreferrer');
+        window.open(openUrl, '_blank', 'noopener,noreferrer');
         return;
       }
 
       // Render 웹앱은 서버 깨우기 모달 실행
-      startRenderWakeup(app);
+      startRenderWakeup(app, openUrl);
     }
 
     function openPlaceholderNotice(app) {
@@ -1287,19 +1565,21 @@
       openModal(wakeupModal);
     }
 
-    function startRenderWakeup(app) {
+    function startRenderWakeup(app, openUrl) {
+      openUrl = openUrl || app.url;
+      const isTeacher = openUrl !== app.url;
       resetWakeupState();
       openModal(wakeupModal);
 
       wakeupIcon.textContent = '🚀';
-      wakeupTitle.textContent = `${app.title} 서버 연결 중`;
+      wakeupTitle.textContent = `${app.title}${isTeacher ? ' 교사 화면' : ''} 서버 연결 중`;
       wakeupDesc.innerHTML = '서버 상태를 확인하고 잠들어 있다면 자동으로 깨웁니다.<br />이미 켜져 있다면 1초 만에 바로 열려요.';
       wakeupProgressBar.style.width = '8%';
       wakeupStatusText.textContent = '서버에 신호를 보내는 중... (0초)';
 
       wakeupActions.innerHTML = `
         <button class="btn btn-secondary" type="button" id="wakeupCancelBtn">취소</button>
-        <a class="btn btn-secondary" href="${app.url}" target="_blank" rel="noopener noreferrer">직접 열기</a>
+        <a class="btn btn-secondary" href="${openUrl}" target="_blank" rel="noopener noreferrer">직접 열기</a>
       `;
       document.getElementById('wakeupCancelBtn').addEventListener('click', closeWakeupModal);
 
@@ -1340,7 +1620,7 @@
           wakeupStatusText.textContent = '팝업 차단을 피하기 위해 버튼으로 새 탭을 엽니다.';
           wakeupActions.innerHTML = `
             <button class="btn btn-secondary" type="button" id="wakeupDoneCloseBtn">닫기</button>
-            <a class="btn btn-primary" href="${app.url}" target="_blank" rel="noopener noreferrer" id="wakeupEnterBtn">입장하기 (새 탭)</a>
+            <a class="btn btn-primary" href="${openUrl}" target="_blank" rel="noopener noreferrer" id="wakeupEnterBtn">입장하기 (새 탭)</a>
           `;
           document.getElementById('wakeupDoneCloseBtn').addEventListener('click', closeWakeupModal);
           document.getElementById('wakeupEnterBtn').addEventListener('click', () => {
@@ -1360,7 +1640,7 @@
           wakeupStatusText.textContent = '직접 열기를 눌러도 서버 깨우기는 계속 진행됩니다.';
           wakeupActions.innerHTML = `
             <button class="btn btn-secondary" type="button" id="wakeupRetryCloseBtn">닫기</button>
-            <a class="btn btn-primary" href="${app.url}" target="_blank" rel="noopener noreferrer">직접 열기 (새 탭)</a>
+            <a class="btn btn-primary" href="${openUrl}" target="_blank" rel="noopener noreferrer">직접 열기 (새 탭)</a>
           `;
           document.getElementById('wakeupRetryCloseBtn').addEventListener('click', closeWakeupModal);
         });
@@ -1488,6 +1768,63 @@
         if (wakeupModal.classList.contains('open')) closeWakeupModal();
       }
     });
+
+    /* ---------- 선생님 모드 (이 기기에 기억 · 주소 끝에 ?teacher 를 붙여 즐겨찾기해도 켜짐) ---------- */
+    const teacherToggle = document.getElementById('teacherToggle');
+    const TEACHER_STORAGE = 'gongnori-teacher-mode';
+    // 비밀번호는 코드에 그대로 쓰지 않고 SHA-256 값만 넣어 둡니다. (비밀번호를 바꾸려면 이 값만 바꾸면 돼요)
+    const TEACHER_PW_HASH = 'b3282a2f2a28757b3a18ab833de16a9c54518c0b0cf493e3f0a7cf09386f326a';
+    const teacherModal = document.getElementById('teacherModal');
+    const pwForm = document.getElementById('pwForm');
+    const pwInput = document.getElementById('pwInput');
+    const pwError = document.getElementById('pwError');
+
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    function setTeacherMode(on) {
+      teacherMode = on;
+      try { localStorage.setItem(TEACHER_STORAGE, on ? '1' : '0'); } catch (e) {}
+      applyTeacherToggle();
+      renderCards();
+    }
+    function applyTeacherToggle() {
+      teacherToggle.classList.toggle('on', teacherMode);
+      teacherToggle.setAttribute('aria-pressed', teacherMode ? 'true' : 'false');
+      teacherToggle.querySelector('.tm-label').textContent = teacherMode ? '선생님 모드 끄기' : '선생님 모드';
+      teacherToggle.title = teacherMode ? '누르면 학생용 화면으로 돌아가요' : '비밀번호를 넣으면 선생님 화면 버튼이 나와요';
+    }
+    teacherToggle.addEventListener('click', () => {
+      if (teacherMode) { setTeacherMode(false); return; }
+      pwInput.value = '';
+      pwError.textContent = '';
+      openModal(teacherModal);
+      setTimeout(() => pwInput.focus(), 50);
+    });
+    pwForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ok = (await sha256(pwInput.value.trim())) === TEACHER_PW_HASH;
+      if (!ok) {
+        pwError.textContent = '비밀번호가 맞지 않아요.';
+        pwInput.select();
+        pwForm.classList.remove('shake'); void pwForm.offsetWidth; pwForm.classList.add('shake');
+        return;
+      }
+      closeModal(teacherModal);
+      setTeacherMode(true);
+    });
+    applyTeacherToggle();
+
+    // 첫 화면 오른쪽: 게임 화면 사진을 비스듬히 겹쳐 놓기
+    (function renderIntro() {
+      const shots = APPS_DATA.filter((a) => a.thumbnail).slice(0, 5);
+      document.getElementById('introCollage').innerHTML = shots.map((a, i) =>
+        `<figure class="shot shot-${i + 1}"><img src="${a.thumbnail}" alt="" loading="lazy" /></figure>`).join('');
+      const counts = CATEGORIES.filter((c) => c.id !== 'all')
+        .map((c) => `${c.label} ${APPS_DATA.filter((a) => a.category === c.id).length}`).join(' · ');
+      document.getElementById('introStat').innerHTML = `<b>${APPS_DATA.length}</b>가지 놀이 <span>${counts}</span>`;
+    })();
 
     // 초기 렌더링
     renderFooter();
